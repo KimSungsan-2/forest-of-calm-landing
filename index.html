@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>어른의 숲 - 밤마다 아이에게 미안해하는 당신을 위한 앱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --night: #0b1120;
+            --deep-forest: #0f1d15;
+            --forest: #1a3a2a;
+            --moss: #2d5a3d;
+            --sage: #7da88e;
+            --amber: #e8a838;
+            --warm-gold: #f4c56b;
+            --soft-cream: #fef8ec;
+            --mist: #c8d8cf;
+            --pale-green: #e8f0eb;
+            --text-dark: #1a1a2e;
+            --text-body: #3a3a4a;
+            --text-muted: #6a7a72;
+            --glow: rgba(232, 168, 56, 0.15);
+
+            --font-display: 'Noto Serif KR', serif;
+            --font-body: 'Noto Sans KR', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-body);
+            background: var(--night);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--soft-cream);
+            position: relative;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 30px;
+            background: linear-gradient(175deg, #0b1120 0%, #0f1d15 40%, #1a3a2a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 600px 400px at 50% 30%, rgba(232, 168, 56, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 300px 300px at 20% 70%, rgba(45, 90, 61, 0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 300px 300px at 80% 60%, rgba(45, 90, 61, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Firefly particles */
+        .fireflies {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--warm-gold);
+            box-shadow: 0 0 8px 2px rgba(244, 197, 107, 0.4);
+            animation: float-firefly 8s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .firefly:nth-child(1) { left: 15%; top: 25%; animation-delay: 0s; animation-duration: 7s; }
+        .firefly:nth-child(2) { left: 75%; top: 35%; animation-delay: 1.5s; animation-duration: 9s; }
+        .firefly:nth-child(3) { left: 45%; top: 60%; animation-delay: 3s; animation-duration: 6s; }
+        .firefly:nth-child(4) { left: 25%; top: 70%; animation-delay: 4.5s; animation-duration: 8s; }
+        .firefly:nth-child(5) { left: 65%; top: 20%; animation-delay: 2s; animation-duration: 10s; }
+        .firefly:nth-child(6) { left: 85%; top: 55%; animation-delay: 5s; animation-duration: 7.5s; }
+        .firefly:nth-child(7) { left: 35%; top: 40%; animation-delay: 6s; animation-duration: 8.5s; }
+        .firefly:nth-child(8) { left: 55%; top: 80%; animation-delay: 1s; animation-duration: 9.5s; }
+
+        @keyframes float-firefly {
+            0%, 100% { opacity: 0; transform: translate(0, 0); }
+            20% { opacity: 0.8; }
+            50% { opacity: 0.3; transform: translate(20px, -30px); }
+            80% { opacity: 0.7; }
+        }
+
+        /* Tree silhouettes */
+        .trees {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            pointer-events: none;
+        }
+
+        .trees svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid rgba(244, 197, 107, 0.3);
+            border-radius: 100px;
+            color: var(--warm-gold);
+            font-size: 13px;
+            font-family: var(--font-body);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 1s 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--soft-cream);
+            line-height: 1.45;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s 0.6s forwards;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--warm-gold);
+            position: relative;
+        }
+
+        .hero h1 em::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--warm-gold), transparent);
+            opacity: 0.5;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--mist);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--amber), var(--warm-gold));
+            color: var(--night);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 24px rgba(232, 168, 56, 0.3);
+            opacity: 0;
+            animation: fadeUp 1s 1.2s forwards;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(232, 168, 56, 0.45);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeUp 1s 1.6s forwards;
+            z-index: 2;
+        }
+
+        .scroll-indicator span {
+            font-size: 11px;
+            color: var(--sage);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 32px;
+            background: linear-gradient(to bottom, var(--sage), transparent);
+            animation: scroll-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-pulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION SHARED ===== */
+        .section {
+            padding: 80px 32px;
+            position: relative;
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--moss);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== PAIN POINTS ===== */
+        .pain-section {
+            background: var(--soft-cream);
+        }
+
+        .pain-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, var(--forest), var(--soft-cream));
+            pointer-events: none;
+        }
+
+        .pain-section .section-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pain-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pain-item {
+            padding: 22px 24px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(45, 90, 61, 0.08);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .pain-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .pain-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--amber), var(--warm-gold));
+            border-radius: 0 2px 2px 0;
+        }
+
+        .pain-item p {
+            font-family: var(--font-display);
+            font-size: 15px;
+            color: var(--text-body);
+            line-height: 1.7;
+            padding-left: 8px;
+        }
+
+        /* ===== SOLUTION ===== */
+        .solution-section {
+            background: white;
+            position: relative;
+        }
+
+        .solution-section::after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .solution-intro {
+            font-family: var(--font-display);
+            font-size: 17px;
+            color: var(--text-body);
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 56px;
+            padding: 0 10px;
+        }
+
+        .solution-intro strong {
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 32px 28px;
+            border-radius: 20px;
+            background: var(--pale-green);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(45, 90, 61, 0.1);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 197, 107, 0.15), transparent);
+            pointer-events: none;
+        }
+
+        .feature-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ===== BENEFITS ===== */
+        .benefits-section {
+            background: linear-gradient(175deg, var(--night) 0%, var(--deep-forest) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 400px 300px at 80% 20%, rgba(232, 168, 56, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 300px 400px at 10% 80%, rgba(45, 90, 61, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .benefits-section .section-label {
+            color: var(--sage);
+        }
+
+        .benefits-section .section-title {
+            color: var(--soft-cream);
+        }
+
+        .benefits-section .section-desc {
+            color: var(--mist);
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-card {
+            padding: 28px 22px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(244, 197, 107, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .benefit-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .benefit-card h3 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--warm-gold);
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            font-size: 13.5px;
+            color: var(--mist);
+            line-height: 1.7;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: var(--soft-cream);
+        }
+
+        .testimonial-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            padding: 28px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 16px;
+            left: 24px;
+            font-family: var(--font-display);
+            font-size: 48px;
+            color: var(--sage);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-body);
+            line-height: 1.9;
+            margin-bottom: 20px;
+            padding-top: 12px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage), var(--moss));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .author-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(175deg, var(--forest) 0%, var(--night) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 32px 60px;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 500px 300px at 50% 40%, rgba(232, 168, 56, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section .section-title {
+            color: var(--soft-cream);
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta-offer {
+            font-size: 15px;
+            color: var(--mist);
+            line-height: 1.9;
+            margin-bottom: 40px;
+        }
+
+        .cta-offer strong {
+            color: var(--warm-gold);
+            font-weight: 700;
+        }
+
+        .cta-form {
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cta-form input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: var(--font-body);
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .cta-form input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-form input:focus {
+            border-color: var(--amber);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.15);
+        }
+
+        .cta-form button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--amber), var(--warm-gold));
+            color: var(--night);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(232, 168, 56, 0.3);
+            margin-top: 4px;
+        }
+
+        .cta-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(232, 168, 56, 0.45);
+        }
+
+        .cta-form button:active {
+            transform: translateY(0);
+        }
+
+        .privacy-notice {
+            font-size: 12px;
+            margin-top: 16px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-size: 14px;
+            backdrop-filter: blur(4px);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeUp 0.4s ease;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 40px 32px;
+            text-align: center;
+            background: var(--night);
+            color: white;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+        .footer-eng {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .footer-contact {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .footer-contact a {
+            color: var(--sage);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: var(--warm-gold);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== DIVIDERS ===== */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mist), transparent);
+            margin: 0 32px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 24px;
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 60px 24px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 28px 24px;
+            }
+
+            .cta-section {
+                padding: 60px 24px 48px;
+            }
+        }
+
+        /* ===== NOISE TEXTURE OVERLAY ===== */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="fireflies">
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+                <div class="firefly"></div>
+            </div>
+
+            <svg class="trees" viewBox="0 0 720 200" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:200px;pointer-events:none;z-index:1;">
+                <path d="M0,200 L0,160 Q30,140 60,155 Q90,120 120,140 Q150,100 180,130 Q210,110 240,125 Q270,90 300,120 Q330,100 360,110 Q390,85 420,105 Q450,95 480,115 Q510,90 540,110 Q570,100 600,120 Q630,110 660,130 Q690,120 720,140 L720,200 Z"
+                      fill="rgba(15,29,21,0.6)"/>
+                <path d="M0,200 L0,170 Q40,155 80,165 Q120,140 160,158 Q200,135 240,150 Q280,130 320,148 Q360,125 400,145 Q440,130 480,148 Q520,135 560,150 Q600,140 640,155 Q680,145 720,160 L720,200 Z"
+                      fill="rgba(15,29,21,0.9)"/>
+            </svg>
+
+            <div class="hero-content">
+                <div class="hero-badge">Forest of Calm</div>
+                <h1>밤마다 아이에게<br><em>미안해하는</em> 당신</h1>
+                <p class="hero-subtitle">
+                    자책감을 성장의 데이터로 바꾸는<br>
+                    당신만의 밤의 숲, 어른의 숲
+                </p>
+                <a href="#cta" class="hero-cta">출시 알림 신청하기</a>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Pain Points -->
+        <section class="section pain-section">
+            <div class="section-content">
+                <div class="section-label reveal">공감</div>
+                <h2 class="section-title reveal reveal-delay-1">혹시, 이런 적<br>있으신가요?</h2>
+                <p class="section-desc reveal reveal-delay-2">당신만 겪는 일이 아닙니다.<br>대한민국 부모 10명 중 7명이 양육 스트레스를 호소합니다.</p>
+
+                <ul class="pain-list">
+                    <li class="pain-item reveal reveal-delay-1">
+                        <p>"오늘도 아이한테 소리 질렀다... 나는 왜 이럴까?"</p>
+                    </li>
+                    <li class="pain-item reveal reveal-delay-2">
+                        <p>"좋은 부모가 되고 싶은데 매일 자책만 반복해요"</p>
+                    </li>
+                    <li class="pain-item reveal reveal-delay-3">
+                        <p>"밤에 혼자 울면서 '나는 나쁜 엄마/아빠야' 생각해요"</p>
+                    </li>
+                    <li class="pain-item reveal reveal-delay-4">
+                        <p>"주변에 말하기 부끄러워서 혼자 삭이고 있어요"</p>
+                    </li>
+                    <li class="pain-item reveal reveal-delay-5">
+                        <p>"번아웃인 것 같은데 병원 갈 시간도 없어요"</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Solution -->
+        <section class="section solution-section">
+            <div class="section-label reveal">솔루션</div>
+            <h2 class="section-title reveal reveal-delay-1">당신은<br>혼자가 아닙니다</h2>
+
+            <p class="solution-intro reveal reveal-delay-2">
+                모든 부모는 자책합니다.<br>
+                하지만 그 자책감이 우울증으로 이어지기 전,<br>
+                <strong>'어른의 숲'</strong>이 따뜻하게 안아드릴게요.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">&#x1f9e1;</div>
+                    <h3>AI가 전하는 따뜻한 위로</h3>
+                    <p>밤 늦게 아이를 재우고 나서, 혼자만의 시간. 오늘 있었던 일을 털어놓으세요. AI가 당신의 감정을 재해석하고 위로해드립니다.</p>
+                </div>
+
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon-wrap">&#x1f50d;</div>
+                    <h3>번아웃 조기 감지</h3>
+                    <p>당신도 모르게 쌓이는 스트레스. AI가 음성 톤, 단어 선택, 작성 시간을 분석해 번아웃을 조기에 감지하고 전문가를 연결해드려요.</p>
+                </div>
+
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon-wrap">&#x1f331;</div>
+                    <h3>자책감을 성장 데이터로</h3>
+                    <p>매일의 자책감을 기록하면 당신만의 감정 패턴을 분석해 더 나은 내일을 위한 인사이트를 제공합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Benefits -->
+        <section class="section benefits-section">
+            <div class="section-label reveal">차별점</div>
+            <h2 class="section-title reveal reveal-delay-1">어른의 숲,<br>이렇게 달라요</h2>
+            <p class="section-desc reveal reveal-delay-2">당신의 밤을 지키는 4가지 약속</p>
+
+            <div class="benefit-grid">
+                <div class="benefit-card reveal">
+                    <div class="benefit-icon">&#x1f512;</div>
+                    <h3>완벽한 익명성</h3>
+                    <p>아무도 모르게, 안전하게. 감정을 자유롭게 표현하세요.</p>
+                </div>
+
+                <div class="benefit-card reveal reveal-delay-1">
+                    <div class="benefit-icon">&#x1f319;</div>
+                    <h3>24시간 언제든</h3>
+                    <p>새벽 2시에도, 점심시간에도. 언제나 곁에 있어요.</p>
+                </div>
+
+                <div class="benefit-card reveal reveal-delay-2">
+                    <div class="benefit-icon">&#x2728;</div>
+                    <h3>부담 없는 가격</h3>
+                    <p>심리 상담 1회분으로 한 달 내내. 월 9,900원.</p>
+                </div>
+
+                <div class="benefit-card reveal reveal-delay-3">
+                    <div class="benefit-icon">&#x1f49b;</div>
+                    <h3>공감 기반 AI</h3>
+                    <p>CBT 기반 인지 재구조화로 진심 어린 응답을 드려요.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section">
+            <div class="section-label reveal">후기</div>
+            <h2 class="section-title reveal reveal-delay-1">베타 테스터들의<br>이야기</h2>
+            <p class="section-desc reveal reveal-delay-2">먼저 경험한 분들의 솔직한 후기</p>
+
+            <div class="testimonial-list">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-text">
+                        "처음으로 내 감정을 솔직하게 털어놓았어요. AI라는 걸 알지만 진짜로 위로받는 느낌이었어요. 눈물이 났어요."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">수</div>
+                        <div class="author-info">
+                            <span class="author-name">수진</span>
+                            <span class="author-desc">2세 아들 엄마</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <p class="testimonial-text">
+                        "매일 쓰다 보니 제가 언제 스트레스를 많이 받는지 알게 됐어요. 번아웃 알림 덕분에 미리 쉴 수 있었어요."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">지</div>
+                        <div class="author-info">
+                            <span class="author-name">지영</span>
+                            <span class="author-desc">1세 딸 워킹맘</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <p class="testimonial-text">
+                        "남자라서 육아 고민 털어놓기 힘들었는데 익명으로 쓸 수 있어서 좋았어요. 주말 아빠 죄책감도 덜어졌어요."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">민</div>
+                        <div class="author-info">
+                            <span class="author-name">민수</span>
+                            <span class="author-desc">4세 딸 아빠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section cta-section" id="cta">
+            <div class="cta-content">
+                <div class="section-label reveal" style="color:var(--sage);text-align:center;">사전 신청</div>
+                <h2 class="section-title reveal reveal-delay-1">곧 출시됩니다</h2>
+                <p class="cta-offer reveal reveal-delay-2">
+                    출시 알림을 신청하시면<br>
+                    <strong>2주일 무료 체험권 + 한 달 50% 할인</strong><br>
+                    혜택을 드려요
+                </p>
+
+                <form class="cta-form reveal reveal-delay-3" id="signup-form">
+                    <input type="text" id="name" placeholder="이름" required />
+                    <input type="email" id="email" placeholder="이메일" required />
+                    <input type="tel" id="phone" placeholder="연락처 (선택)" />
+                    <button type="submit">출시 알림 받기</button>
+
+                    <div class="success-message" id="success-message">
+                        신청이 완료되었습니다. 출시 소식을 가장 먼저 알려드릴게요.
+                    </div>
+
+                    <p class="privacy-notice">
+                        개인정보는 출시 알림 용도로만 사용되며 안전하게 보관됩니다
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">어른의 숲</div>
+            <div class="footer-eng">Forest of Calm</div>
+            <p class="footer-contact">
+                <a href="mailto:forestofcalm@gmail.com">forestofcalm@gmail.com</a>
+            </p>
+            <p class="footer-copy">&copy; 2026 Forest of Calm. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form submission
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            const signups = JSON.parse(localStorage.getItem('signups') || '[]');
+            signups.push({
+                name: name,
+                email: email,
+                phone: phone,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('signups', JSON.stringify(signups));
+
+            document.getElementById('success-message').classList.add('show');
+            this.reset();
+
+            setTimeout(function() {
+                document.getElementById('success-message').classList.remove('show');
+            }, 5000);
+
+            console.log('저장된 신청자 목록:', signups);
+        });
+
+        // Smooth scroll for CTA button
+        document.querySelector('.hero-cta').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('cta').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
